@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K-POP | 한국에서 세계로</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+    }
+  </style>
+  <style>
+    @keyframes eqDance {
+      0%, 100% {
+        transform: scaleY(var(--min-s, 0.25));
+      }
+      50% {
+        transform: scaleY(var(--max-s, 1));
+      }
+    }
+
+    @keyframes discSpin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.75) rotate(0deg);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(18deg);
+      }
+    }
+
+    @keyframes shineSweep {
+      0% {
+        transform: translateX(-140%) skewX(-20deg);
+      }
+      55%, 100% {
+        transform: translateX(240%) skewX(-20deg);
+      }
+    }
+
+    @keyframes burstOut {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot));
+      }
+    }
+
+    .eq-bar {
+      position: relative;
+      transform-origin: bottom;
+      border-radius: 9999px;
+      background: linear-gradient(to top, #7c3aed 0%, #ec4899 58%, #fbcfe8 100%);
+      box-shadow: 0 0 14px rgba(244, 114, 182, 0.45);
+      animation: eqDance calc(var(--dur, 0.9s) / var(--tempo, 1)) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      transition: filter 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .eq-bar::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 4px;
+      border-radius: 9999px;
+      background: #ffffff;
+      opacity: 0.9;
+      box-shadow: 0 0 8px #ffffff;
+    }
+
+    .eq-bar.boosted {
+      filter: brightness(1.3);
+      box-shadow: 0 0 22px rgba(251, 207, 232, 0.95);
+    }
+
+    .eq-reflection .eq-bar {
+      opacity: 0.26;
+      filter: blur(1px);
+      box-shadow: none;
+    }
+
+    .eq-reflection .eq-bar::after {
+      display: none;
+    }
+
+    .disc-spin {
+      animation: discSpin 6s linear infinite;
+    }
+
+    .sparkle {
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+
+    .shiny-btn {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shiny-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+      animation: shineSweep 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .shiny-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shiny-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.14), transparent 55%);
+      pointer-events: none;
+    }
+
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      font-size: 1.15rem;
+      animation: burstOut 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .eq-bar,
+      .disc-spin,
+      .sparkle,
+      .shiny-btn::after {
+        animation: none !important;
+      }
+
+      .eq-bar {
+        transform: scaleY(var(--max-s, 0.7));
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#120b21] font-sans text-white antialiased selection:bg-pink-300 selection:text-[#24102d]">
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#120b21]/80 backdrop-blur-md">
+    <nav aria-label="주 메뉴"
+         class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+      <a href="#" class="inline-flex items-center gap-2 font-black tracking-widest text-pink-200">
+        <span class="grid size-7 place-items-center rounded-full bg-linear-to-tr from-violet-400 via-fuchsia-300 to-pink-200 text-xs text-[#24102d] shadow-sm shadow-pink-400/50">✦</span>
+        K-POP
+      </a>
+      <div class="flex items-center gap-5 text-sm font-medium text-violet-100 sm:gap-8">
+        <a href="#about" class="transition hover:text-pink-200">케이팝 소개</a>
+        <a href="#enjoy" class="transition hover:text-pink-200">즐기는 방법</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="hero-title"
+             class="relative isolate overflow-hidden border-b border-white/10 px-5 pt-14 pb-20 text-center sm:pt-20 sm:pb-24">
+      <div aria-hidden="true"
+           class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,#7e33a8_0%,#34174c_46%,#120b21_80%)]">
+      </div>
+      <div aria-hidden="true"
+           class="pointer-events-none absolute -top-12 left-1/2 -z-10 size-96 -translate-x-1/2 rounded-full bg-fuchsia-400/20 blur-3xl sm:size-[34rem]">
+      </div>
+      <div aria-hidden="true"
+           class="pointer-events-none absolute top-10 left-1/2 -z-10 size-72 -translate-x-1/2 rounded-full border border-pink-200/25 shadow-[0_0_120px_#f472b640] sm:size-[27rem]">
+      </div>
+
+      <!-- Floating sparkles -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 mx-auto max-w-5xl">
+        <span class="sparkle absolute top-14 left-[12%] text-xl text-pink-200">✦</span>
+        <span class="sparkle absolute top-28 right-[14%] text-lg text-violet-200" style="animation-delay: -0.8s;">✧</span>
+        <span class="sparkle absolute top-52 left-[8%] text-sm text-amber-200" style="animation-delay: -1.4s;">★</span>
+        <span class="sparkle absolute bottom-24 right-[10%] text-2xl text-pink-300" style="animation-delay: -0.4s;">✦</span>
+        <span class="sparkle absolute bottom-32 left-[18%] text-base text-sky-200" style="animation-delay: -1.9s;">♡</span>
+      </div>
+
+      <div class="inline-flex items-center gap-2 rounded-full border border-pink-200/30 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-pink-100 shadow-sm shadow-fuchsia-400/20 backdrop-blur-sm">
+        <span class="inline-block size-2 animate-pulse rounded-full bg-pink-300"></span>
+        SHINY SOUND STAGE
+        <span aria-hidden="true">✦</span>
+      </div>
+
+      <h1 id="hero-title"
+          class="mt-5 bg-linear-to-r from-violet-200 via-white to-pink-300 bg-clip-text text-[clamp(4rem,15vw,8.5rem)] leading-none font-black tracking-[-0.07em] text-transparent drop-shadow-[0_6px_28px_rgba(244,114,182,0.35)]">
+        K-POP
+      </h1>
+      <p class="mt-4 text-lg font-medium text-violet-100 sm:text-2xl">
+        한국에서 시작해 세계가 함께 즐기는 음악
+      </p>
+
+      <!-- Cute & Shiny Equalizer Stage -->
+      <div id="eq-stage"
+           style="--tempo: 1;"
+           class="mx-auto mt-10 max-w-2xl rounded-[2rem] border border-pink-200/25 bg-white/[0.06] p-4 shadow-[0_20px_70px_-20px_rgba(244,114,182,0.45)] backdrop-blur-md sm:p-6">
+        <div class="relative overflow-hidden rounded-3xl border border-white/15 bg-[radial-gradient(circle_at_50%_20%,rgba(244,114,182,0.24),rgba(88,28,135,0.28)_55%,rgba(18,11,33,0.82)_100%)] px-4 pt-5 pb-5 sm:px-7">
+          <!-- Header bar inside Equalizer card -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 text-left">
+            <div class="flex items-center gap-3">
+              <div aria-hidden="true"
+                   class="disc-spin relative grid size-10 place-items-center rounded-full bg-linear-to-tr from-violet-400 via-pink-300 to-amber-200 p-[2px] shadow-md shadow-pink-400/35">
+                <div class="grid size-full place-items-center rounded-full bg-[#1a1030]">
+                  <span class="size-2.5 rounded-full bg-pink-200 shadow-[0_0_8px_#fbcfe8]"></span>
+                </div>
+              </div>
+              <div>
+                <p class="text-[11px] font-semibold tracking-widest text-pink-200/90 uppercase">
+                  NOW VIBING · SHINY MIX
+                </p>
+                <p id="vibe-label" class="text-sm font-bold text-white sm:text-base">
+                  Pop Sparkle · 128 BPM
+                </p>
+              </div>
+            </div>
+
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-pink-100">
+              <span aria-hidden="true">♫</span> 클릭해서 웨이브 반응
+            </span>
+          </div>
+
+          <!-- Spectrum Equalizer Bars -->
+          <div id="eq-interactive"
+               role="region"
+               aria-label="애니메이션 K-POP 이퀄라이저"
+               class="relative mt-6 cursor-pointer select-none">
+            <div aria-hidden="true"
+                 class="pointer-events-none absolute inset-x-10 bottom-5 h-24 rounded-full bg-pink-400/20 blur-2xl"></div>
+
+            <div id="eq-bars"
+                 class="relative z-10 flex h-32 items-end justify-center gap-1.5 sm:h-40 sm:gap-2">
+            </div>
+
+            <div aria-hidden="true"
+                 class="mx-auto h-px w-11/12 bg-linear-to-r from-transparent via-pink-200/50 to-transparent"></div>
+
+            <div id="eq-reflection"
+                 aria-hidden="true"
+                 class="eq-reflection flex h-9 origin-top scale-y-[-1] items-end justify-center gap-1.5 overflow-hidden sm:h-11 sm:gap-2">
+            </div>
+          </div>
+
+          <!-- Tempo / Vibe Selector Pills -->
+          <div class="mt-4 flex flex-wrap items-center justify-center gap-2 border-t border-white/10 pt-4">
+            <button type="button"
+                    data-tempo="0.72"
+                    data-label="Dreamy R&amp;B · 96 BPM"
+                    aria-pressed="false"
+                    class="vibe-btn rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-violet-100 transition hover:bg-white/15">
+              🌙 Dreamy
+            </button>
+            <button type="button"
+                    data-tempo="1"
+                    data-label="Pop Sparkle · 128 BPM"
+                    aria-pressed="true"
+                    class="vibe-btn rounded-full border border-pink-200/55 bg-pink-300/25 px-3.5 py-1.5 text-xs font-bold text-pink-100 shadow-sm shadow-pink-400/25 transition hover:bg-pink-300/35">
+              ✨ Pop Beat
+            </button>
+            <button type="button"
+                    data-tempo="1.65"
+                    data-label="Encore Fever · 148 BPM"
+                    aria-pressed="false"
+                    class="vibe-btn rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-violet-100 transition hover:bg-white/15">
+              ⚡ Encore
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <a href="#enjoy"
+         class="shiny-btn mt-8 inline-flex items-center gap-2 rounded-full bg-linear-to-r from-violet-300 via-fuchsia-200 to-pink-300 px-8 py-3.5 text-sm font-bold text-[#24102d] shadow-[0_10px_35px_rgba(244,114,182,0.4)] transition hover:-translate-y-0.5 hover:from-violet-200 hover:via-fuchsia-100 hover:to-pink-200">
+        K-POP 즐기기 <span aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+      <section id="about" class="grid gap-4 border-b border-white/10 pb-12 sm:grid-cols-[1fr_2fr] sm:gap-10">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-pink-200/25 bg-pink-300/10 px-3 py-1 text-xs font-semibold text-pink-200">
+            ✦ ABOUT K-POP
+          </span>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">K-POP이란?</h2>
+        </div>
+        <p class="max-w-2xl text-base leading-8 text-violet-100/85 sm:text-lg">
+          케이팝은 한국 대중음악을 뜻해요. 댄스, 힙합, R&amp;B 등 다양한 장르가 어우러져요.
+          노래를 듣고, 안무와 무대 연출을 보고, 뮤직비디오 속 이야기를 발견하는 재미도 있어요.
+        </p>
+      </section>
+
+      <section id="enjoy" class="pt-12">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-violet-200/25 bg-violet-300/10 px-3 py-1 text-xs font-semibold text-violet-200">
+          ♡ HOW TO ENJOY
+        </span>
+        <h2 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+          K-POP을 즐기는 세 가지 방법
+        </h2>
+
+        <div class="mt-7 grid gap-5 md:grid-cols-3">
+          <article class="shiny-card rounded-3xl border border-pink-200/20 bg-white/[0.05] p-6 backdrop-blur-sm transition duration-300 hover:-translate-y-1.5 hover:border-pink-300/60 hover:shadow-[0_14px_40px_-14px_rgba(244,114,182,0.45)]">
+            <div aria-hidden="true" class="grid size-12 place-items-center rounded-2xl bg-linear-to-br from-pink-300/30 to-fuchsia-400/20 text-xl text-pink-200 shadow-inner shadow-white/20">♫</div>
+            <h3 class="mt-5 text-xl font-bold text-pink-100">음악 듣기</h3>
+            <p class="mt-2 leading-7 text-violet-100/80">
+              BTS, BLACKPINK, TWICE의 노래를 한 곡씩 들어보고 마음에 드는 곡을 모아보세요.
+            </p>
+          </article>
+
+          <article class="shiny-card rounded-3xl border border-violet-200/20 bg-white/[0.05] p-6 backdrop-blur-sm transition duration-300 hover:-translate-y-1.5 hover:border-violet-300/60 hover:shadow-[0_14px_40px_-14px_rgba(192,132,252,0.45)]">
+            <div aria-hidden="true" class="grid size-12 place-items-center rounded-2xl bg-linear-to-br from-violet-300/30 to-indigo-400/20 text-xl text-violet-200 shadow-inner shadow-white/20">▶</div>
+            <h3 class="mt-5 text-xl font-bold text-violet-100">무대 보기</h3>
+            <p class="mt-2 leading-7 text-violet-100/80">
+              같은 곡의 뮤직비디오와 무대 영상을 비교하면서 안무와 연출을 살펴보세요.
+            </p>
+          </article>
+
+          <article class="shiny-card rounded-3xl border border-fuchsia-200/20 bg-white/[0.05] p-6 backdrop-blur-sm transition duration-300 hover:-translate-y-1.5 hover:border-fuchsia-300/60 hover:shadow-[0_14px_40px_-14px_rgba(232,121,249,0.45)]">
+            <div aria-hidden="true" class="grid size-12 place-items-center rounded-2xl bg-linear-to-br from-fuchsia-300/30 to-pink-400/20 text-xl text-fuchsia-200 shadow-inner shadow-white/20">✦</div>
+            <h3 class="mt-5 text-xl font-bold text-fuchsia-100">함께 즐기기</h3>
+            <p class="mt-2 leading-7 text-violet-100/80">
+              좋아하는 곡의 포인트 안무를 따라 하거나 친구에게 나만의 플레이리스트를 공유해 보세요.
+            </p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const eqStage = document.getElementById("eq-stage");
+    const eqInteractive = document.getElementById("eq-interactive");
+    const eqBarsContainer = document.getElementById("eq-bars");
+    const eqReflection = document.getElementById("eq-reflection");
+    const vibeLabel = document.getElementById("vibe-label");
+    const vibeBtns = document.querySelectorAll(".vibe-btn");
+
+    const barCount = 24;
+    const heights = [
+      38, 54, 70, 48, 86, 62, 96, 74,
+      100, 68, 92, 82, 98, 66, 90, 76,
+      95, 58, 84, 52, 72, 46, 60, 40
+    ];
+
+    const bars = [];
+    heights.forEach((h, index) => {
+      const minScale = (0.18 + (index % 4) * 0.06).toFixed(2);
+      const maxScale = (0.72 + (index % 3) * 0.14).toFixed(2);
+      const duration = (0.65 + (index % 5) * 0.14).toFixed(2);
+      const delay = (-(index * 0.11) % 1.4).toFixed(2);
+
+      const bar = document.createElement("span");
+      bar.className = "eq-bar w-2 sm:w-2.5";
+      bar.style.height = `${h}%`;
+      bar.style.setProperty("--min-s", minScale);
+      bar.style.setProperty("--max-s", maxScale);
+      bar.style.setProperty("--dur", `${duration}s`);
+      bar.style.setProperty("--delay", `${delay}s`);
+
+      const mirror = bar.cloneNode();
+      eqBarsContainer.appendChild(bar);
+      eqReflection.appendChild(mirror);
+      bars.push(bar);
+    });
+
+    const icons = ["✦", "♡", "★", "♪", "✧"];
+    const colors = ["#f9a8d4", "#e879f9", "#c4b5fd", "#fde047", "#93c5fd"];
+
+    function spawnSparkles(x, y, count = 10) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "burst-particle";
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.color = colors[Math.floor(Math.random() * colors.length)];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        const distance = 40 + Math.random() * 55;
+        el.style.setProperty("--tx", `${Math.cos(angle) * distance}px`);
+        el.style.setProperty("--ty", `${Math.sin(angle) * distance - 18}px`);
+        el.style.setProperty("--rot", `${Math.round((Math.random() - 0.5) * 80)}deg`);
+        document.body.appendChild(el);
+        el.addEventListener("animationend", () => el.remove(), { once: true });
+      }
+    }
+
+    eqInteractive.addEventListener("click", (e) => {
+      const rect = eqInteractive.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const centerIndex = Math.round(ratio * (barCount - 1));
+
+      bars.forEach((bar, idx) => {
+        const dist = Math.abs(idx - centerIndex);
+        if (dist <= 4) {
+          setTimeout(() => {
+            bar.classList.add("boosted");
+            setTimeout(() => bar.classList.remove("boosted"), 340);
+          }, dist * 40);
+        }
+      });
+
+      spawnSparkles(e.clientX, e.clientY, 10);
+    });
+
+    vibeBtns.forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        eqStage.style.setProperty("--tempo", btn.dataset.tempo);
+        vibeLabel.textContent = btn.dataset.label;
+
+        vibeBtns.forEach((other) => {
+          const active = other === btn;
+          other.setAttribute("aria-pressed", String(active));
+          other.className = active
+            ? "vibe-btn rounded-full border border-pink-200/55 bg-pink-300/25 px-3.5 py-1.5 text-xs font-bold text-pink-100 shadow-sm shadow-pink-400/25 transition hover:bg-pink-300/35"
+            : "vibe-btn rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-violet-100 transition hover:bg-white/15";
+        });
+
+        const rect = e.currentTarget.getBoundingClientRect();
+        spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 8);
+      });
+    });
+  </script>
+</body>
+</html>
